@@ -8,8 +8,10 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
   useEffect(() => {
     const body = ref.current
     const viewport = window.visualViewport
-    if (!body?.closest('[data-vaul-drawer-direction="bottom"]') || !viewport)
-      return
+    const drawer = body?.closest<HTMLElement>(
+      '[data-vaul-drawer-direction="bottom"]'
+    )
+    if (!body || !drawer || !viewport) return
 
     let frame = 0
     function schedule() {
@@ -17,7 +19,7 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
       frame = requestAnimationFrame(sync)
     }
     function sync() {
-      if (!body || !viewport) return
+      if (!body || !drawer || !viewport) return
       // Safari can pan the visual viewport until its bottom meets the footer.
       // Its loss of height still identifies the keyboard in that position.
       const keyboardOpen =
@@ -25,11 +27,13 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
           viewport.height * viewport.scale >
         100
       body.toggleAttribute('data-keyboard-open', keyboardOpen)
+      const viewportBottom = viewport.offsetTop + viewport.height
+      const toolbarInset = keyboardOpen
+        ? 0
+        : Math.max(0, document.documentElement.clientHeight - viewportBottom)
+      drawer.style.setProperty('--editor-toolbar-inset', `${toolbarInset}px`)
       const bounds = body.getBoundingClientRect()
-      const visibleBottom = Math.min(
-        bounds.bottom,
-        viewport.offsetTop + viewport.height
-      )
+      const visibleBottom = Math.min(bounds.bottom, viewportBottom)
       const covered = Math.max(0, bounds.bottom - visibleBottom)
       // Allow even the last field to scroll above the keyboard, leaving the footer anchored.
       body.style.paddingBottom = covered ? `${covered + 12}px` : ''
@@ -58,6 +62,7 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
       body.removeEventListener('focusin', schedule)
       body.style.paddingBottom = ''
       body.removeAttribute('data-keyboard-open')
+      drawer.style.removeProperty('--editor-toolbar-inset')
     }
   }, [])
 

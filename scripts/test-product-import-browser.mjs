@@ -220,7 +220,8 @@ try {
     12345
   )
   assert.equal(
-    (await pool.query('SELECT description FROM wishlist_items')).rows[0].description,
+    (await pool.query('SELECT description FROM wishlist_items')).rows[0]
+      .description,
     'Prefiro a caneca azul'
   )
   passed.push(
@@ -362,11 +363,33 @@ try {
   })
   await expect(save).toBeHidden()
   await page.evaluate(() => {
-    delete window.visualViewport.height
+    // Keyboard dismissed, with the browser toolbar still occupying 64 px.
+    Object.defineProperty(window.visualViewport, 'height', {
+      configurable: true,
+      value: innerHeight - 64,
+    })
     delete window.visualViewport.offsetTop
     window.visualViewport.dispatchEvent(new Event('resize'))
   })
   await expect(save).toBeVisible()
+  for (const name of ['Cancelar', 'Salvar']) {
+    const button = page
+      .getByRole('dialog')
+      .getByRole('button', { name, exact: true })
+    await expect
+      .poll(() =>
+        button.evaluate(
+          (el) =>
+            el.getBoundingClientRect().bottom <=
+            visualViewport.offsetTop + visualViewport.height
+        )
+      )
+      .toBe(true)
+  }
+  await page.evaluate(() => {
+    delete window.visualViewport.height
+    window.visualViewport.dispatchEvent(new Event('resize'))
+  })
   assert.equal(await count(), 1)
   passed.push(
     'Mobile: bottom modal transitions to editable sheet without saving'
