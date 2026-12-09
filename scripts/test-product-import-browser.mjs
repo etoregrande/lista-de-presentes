@@ -349,6 +349,24 @@ try {
     page.getByRole('dialog').getByAltText('Imagem do produto')
   ).toHaveAttribute('src', /^blob:/)
   await screenshot('mobile-draft.png', 'Novo item')
+  const save = page.getByRole('dialog').getByRole('button', { name: 'Salvar' })
+  await page.getByLabel('Link do produto', { exact: true }).focus()
+  // iOS may pan all the way down while the keyboard is still open.
+  await page.evaluate(() => {
+    const viewport = window.visualViewport
+    Object.defineProperties(viewport, {
+      height: { configurable: true, value: innerHeight - 320 },
+      offsetTop: { configurable: true, value: 320 },
+    })
+    viewport.dispatchEvent(new Event('resize'))
+  })
+  await expect(save).toBeHidden()
+  await page.evaluate(() => {
+    delete window.visualViewport.height
+    delete window.visualViewport.offsetTop
+    window.visualViewport.dispatchEvent(new Event('resize'))
+  })
+  await expect(save).toBeVisible()
   assert.equal(await count(), 1)
   passed.push(
     'Mobile: bottom modal transitions to editable sheet without saving'

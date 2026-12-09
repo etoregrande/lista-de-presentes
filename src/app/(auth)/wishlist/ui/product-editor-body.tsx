@@ -18,6 +18,13 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
     }
     function sync() {
       if (!body || !viewport) return
+      // Safari can pan the visual viewport until its bottom meets the footer.
+      // Its loss of height still identifies the keyboard in that position.
+      const keyboardOpen =
+        document.documentElement.clientHeight -
+          viewport.height * viewport.scale >
+        100
+      body.toggleAttribute('data-keyboard-open', keyboardOpen)
       const bounds = body.getBoundingClientRect()
       const visibleBottom = Math.min(
         bounds.bottom,
@@ -28,7 +35,7 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
       body.style.paddingBottom = covered ? `${covered + 12}px` : ''
       const field = document.activeElement
       if (
-        !covered ||
+        !keyboardOpen ||
         !body.contains(field) ||
         !field?.matches('input, textarea')
       )
@@ -50,6 +57,7 @@ export function ProductEditorBody({ children }: { children: ReactNode }) {
       viewport.removeEventListener('scroll', schedule)
       body.removeEventListener('focusin', schedule)
       body.style.paddingBottom = ''
+      body.removeAttribute('data-keyboard-open')
     }
   }, [])
 

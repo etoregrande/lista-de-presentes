@@ -594,6 +594,10 @@ body {
   }
 }
 
+.product-dialog-body[data-keyboard-open] + [data-slot='dialog-footer'] {
+  display: none;
+}
+
 /* 
 ---break--- */
 
