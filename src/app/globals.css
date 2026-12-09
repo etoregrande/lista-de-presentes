@@ -598,6 +598,16 @@ body {
   display: none;
 }
 
+/* Vaul paints below bottom drawers with ::after. Let that background reach
+   behind the iOS keyboard accessory bar while the form itself stays clipped. */
+[data-vaul-drawer-direction='bottom']:has(.product-dialog-body[data-keyboard-open]) {
+  overflow: visible;
+}
+
+[data-vaul-drawer-direction='bottom']:has(.product-dialog-body[data-keyboard-open])::after {
+  pointer-events: none;
+}
+
 /* 
 ---break--- */
 
