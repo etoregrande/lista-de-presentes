@@ -2,14 +2,13 @@ import { load } from 'cheerio'
 
 export interface ProductDraft {
   name: string
-  description: string
   price: number | null
   imageUrl: string | null
   link: string
 }
 
 export function emptyDraft(link: string): ProductDraft {
-  return { name: '', description: '', price: null, imageUrl: null, link }
+  return { name: '', price: null, imageUrl: null, link }
 }
 
 export function priceInCents(value: unknown, currency: unknown): number | null {
@@ -50,12 +49,6 @@ export function extractProduct(html: string, link: string): ProductDraft {
     result.name = text($('#productTitle').text(), 255)
     // Do not import a CAPTCHA, login page, or unrelated recommendation as a product.
     if (!result.name) return result
-    result.description = $('#feature-bullets li')
-      .map((_, el) => text($(el).text(), 1000))
-      .get()
-      .filter(Boolean)
-      .join('\n')
-      .slice(0, 5000)
     result.imageUrl =
       $('#landingImage').attr('data-old-hires') ||
       $('#landingImage').attr('src') ||
@@ -99,7 +92,6 @@ export function extractProduct(html: string, link: string): ProductDraft {
     products.length === 1 ? products[0] : products.find((p) => p.url === link)
   if (product) {
     result.name = text(product.name, 255)
-    result.description = text(product.description, 5000)
     const image = Array.isArray(product.image)
       ? product.image[0]
       : product.image
@@ -122,10 +114,6 @@ export function extractProduct(html: string, link: string): ProductDraft {
     }
   }
   result.name ||= text(meta('og:title') || $('title').text(), 255)
-  result.description ||= text(
-    meta('og:description') || meta('description'),
-    5000
-  )
   result.imageUrl ||= meta('og:image') || null
   if (!product)
     result.price = priceInCents(

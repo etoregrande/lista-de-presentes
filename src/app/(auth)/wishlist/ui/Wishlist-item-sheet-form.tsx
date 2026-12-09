@@ -51,7 +51,7 @@ export const WishlistItemSheetForm = ({
       reset({
         name: wishlistItem.name ?? '',
         description: wishlistItem.description ?? '',
-        price: wishlistItem.price ?? 0,
+        price: wishlistItem.price ?? null,
         link: wishlistItem.link ?? '',
         image: null,
         priority: wishlistItem.priority ?? 'normal',
@@ -185,7 +185,7 @@ export const WishlistItemSheetForm = ({
             )}
           </div>
         </div>
-        <WishlistProductFields fixedDecimalScale />
+        <WishlistProductFields />
       </form>
     </div>
   )

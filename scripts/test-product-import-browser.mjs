@@ -196,9 +196,9 @@ try {
     page.getByRole('heading', { name: 'Novo item', exact: true })
   ).toBeVisible()
   await expect(page.locator('input[name="name"]')).toHaveValue(draft.name)
-  await expect(page.locator('textarea[name="description"]')).toHaveValue(
-    draft.description
-  )
+  const description = page.getByLabel('Descrição', { exact: true })
+  await expect(description).toHaveValue('')
+  await description.fill('Prefiro a caneca azul')
   await expect(
     page.locator('[role="dialog"] input[inputmode="decimal"]')
   ).toHaveValue('R$ 123,45')
@@ -218,6 +218,10 @@ try {
   assert.equal(
     (await pool.query('SELECT name, price FROM wishlist_items')).rows[0].price,
     12345
+  )
+  assert.equal(
+    (await pool.query('SELECT description FROM wishlist_items')).rows[0].description,
+    'Prefiro a caneca azul'
   )
   passed.push(
     'Save: revised fields persisted once through the real server action'

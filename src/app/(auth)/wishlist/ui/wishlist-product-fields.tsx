@@ -7,11 +7,7 @@ import { InputWrapper } from '@/components/ui/form/form-input-wrapper'
 import { FormError } from '@/components/ui/form/form-error'
 import type { WishlistItemFormData } from '@/types/wishlistItem'
 
-export function WishlistProductFields({
-  fixedDecimalScale = false,
-}: {
-  fixedDecimalScale?: boolean
-}) {
+export function WishlistProductFields() {
   const {
     register,
     control,
@@ -53,7 +49,6 @@ export function WishlistProductFields({
               thousandSeparator="."
               decimalSeparator=","
               decimalScale={2}
-              fixedDecimalScale={fixedDecimalScale}
               prefix="R$ "
               allowNegative={false}
               value={field.value != null ? field.value / 100 : ''}

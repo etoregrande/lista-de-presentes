@@ -5,7 +5,6 @@ import { importMercadoLivre, mercadoLivreIds } from './mercadolivre'
 
 export interface ProductPreview {
   name: string
-  description: string
   price: number | null
   link: string
   image: { base64: string; type: 'image/webp' } | null
@@ -93,7 +92,6 @@ export async function previewProduct(input: string): Promise<ProductPreview> {
   const complete = draft.name && draft.price !== null && image
   return {
     name: draft.name,
-    description: draft.description,
     price: draft.price,
     link,
     image,

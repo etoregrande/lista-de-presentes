@@ -40,7 +40,6 @@ export async function importMercadoLivre(link: string) {
   const product = ids.productId ? await get(`/products/${ids.productId}`) : null
   if (product) {
     draft.name = string(product.name, 255)
-    draft.description = string(record(product.short_description).content, 5000)
     const pictures = Array.isArray(product.pictures) ? product.pictures : []
     draft.imageUrl = string(record(pictures[0]).url, 4096) || null
   }
@@ -49,10 +48,9 @@ export async function importMercadoLivre(link: string) {
   const itemId =
     ids.itemId || (/^MLB\d+$/.test(winnerId) ? winnerId : undefined)
   if (itemId) {
-    const [item, price, description] = await Promise.all([
+    const [item, price] = await Promise.all([
       get(`/items/${itemId}`),
       get(`/items/${itemId}/sale_price`),
-      get(`/items/${itemId}/description`),
     ])
     // Never combine a seller's offer with a different catalogue product.
     if (item && ids.productId && item.catalog_product_id !== ids.productId)
@@ -62,8 +60,6 @@ export async function importMercadoLivre(link: string) {
     draft.imageUrl =
       string(record(pictures[0]).secure_url || record(pictures[0]).url, 4096) ||
       draft.imageUrl
-    draft.description =
-      string(description?.plain_text, 5000) || draft.description
     draft.price =
       priceInCents(price?.amount, price?.currency_id) ??
       priceInCents(item?.price, item?.currency_id)

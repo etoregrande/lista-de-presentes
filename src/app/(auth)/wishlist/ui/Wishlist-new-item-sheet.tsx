@@ -83,7 +83,7 @@ export const WishlistNewItemSheet = ({
     }
     reset({
       name: preview?.name ?? '',
-      description: preview?.description ?? '',
+      description: '',
       price: preview?.price ?? null,
       link: preview?.link ?? '',
       image,
@@ -191,7 +191,7 @@ export const WishlistNewItemSheet = ({
           <CredenzaBody className="pb-6 md:pb-0">
             <form
               onSubmit={importProduct}
-              className="space-y-4"
+              className="flex flex-col gap-2"
               aria-busy={isLoading}
             >
               <div className="space-y-2">
@@ -255,7 +255,6 @@ export const WishlistNewItemSheet = ({
                   }
                   openDraft({
                     name: '',
-                    description: '',
                     price: null,
                     image: null,
                     link,

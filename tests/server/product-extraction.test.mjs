@@ -19,7 +19,7 @@ test('Amazon extracts selected product and full price, ignoring recommendations 
   assert.equal(result.name, 'Airfryer 110V')
   assert.equal(result.price, 54900)
   assert.equal(result.imageUrl, 'https://m.media-amazon.com/test.jpg')
-  assert.equal(result.description, 'Capacidade de 12 litros')
+  assert.equal(Object.hasOwn(result, 'description'), false)
 })
 
 test('generic JSON-LD graph yields a product and resolves a relative image', () => {
@@ -28,7 +28,7 @@ test('generic JSON-LD graph yields a product and resolves a relative image', () 
   assert.equal(product.name, 'Caneca')
   assert.equal(product.price, 12990)
   assert.equal(product.imageUrl, 'https://example.com/cup.jpg')
-  assert.equal(product.description, 'Uma caneca')
+  assert.equal(Object.hasOwn(product, 'description'), false)
 })
 
 test('unknown currency and ambiguous variant prices stay blank', () => {

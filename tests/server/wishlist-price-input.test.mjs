@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as jsxRuntime from 'react/jsx-runtime'
-import { NumericFormat } from 'react-number-format'
+import { NumericFormat, numericFormatter } from 'react-number-format'
 import { loadModule } from '../helpers/load-module.mjs'
 
 function priceInput(initialPrice = null) {
@@ -40,7 +40,7 @@ function priceInput(initialPrice = null) {
       if (found) return found
     }
   }
-  const controller = findPrice(WishlistProductFields({}))
+  const controller = findPrice(WishlistProductFields())
   return {
     render: () =>
       controller.props.render({
@@ -81,4 +81,9 @@ test('zero stays visible while entering a price below one real', () => {
   input.render().onValueChange({ floatValue: undefined })
   assert.equal(input.value(), null)
   assert.equal(input.render().value, '')
+})
+
+test('zero has no padded decimal places blocking typing at the end', () => {
+  const props = priceInput(0).render()
+  assert.equal(numericFormatter(String(props.value), props), 'R$ 0')
 })

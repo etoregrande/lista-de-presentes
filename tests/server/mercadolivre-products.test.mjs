@@ -54,7 +54,7 @@ test('Mercado Livre uses the selected offer and the current sale-price endpoint'
   )
   assert.equal(product.name, 'TV 32')
   assert.equal(product.price, 79990)
-  assert.equal(product.description, 'TV com Wi-Fi')
+  assert.equal(Object.hasOwn(product, 'description'), false)
 })
 
 test('restricted offer access preserves catalogue fields without inventing a price', async () => {
