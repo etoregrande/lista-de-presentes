@@ -1,3 +1,4 @@
+import { ProductEditorBody } from './product-editor-body'
 import { WishlistItemFormData } from '@/types/wishlistItem'
 import { Controller, useFormContext } from 'react-hook-form'
 import Image from 'next/image'
@@ -31,7 +32,7 @@ export const WishlistNewItemSheetForm = ({
   const currentName = watch('name')
 
   return (
-    <div className="product-dialog-body min-h-0 flex-1 overflow-y-auto">
+    <ProductEditorBody>
       <form className="grid gap-6 p-5 md:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] md:gap-8 md:p-8">
         <div className="space-y-4">
           <CredenzaHeader className="p-0 pr-12 text-left md:pr-0">
@@ -109,6 +110,6 @@ export const WishlistNewItemSheetForm = ({
         </div>
         <WishlistProductFields />
       </form>
-    </div>
+    </ProductEditorBody>
   )
 }

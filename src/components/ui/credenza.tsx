@@ -30,6 +30,7 @@ interface BaseProps {
 }
 
 interface RootCredenzaProps extends BaseProps {
+  repositionInputs?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
@@ -53,13 +54,20 @@ const useCredenzaContext = () => {
   return context
 }
 
-const Credenza = ({ children, ...props }: RootCredenzaProps) => {
+const Credenza = ({
+  children,
+  repositionInputs,
+  ...props
+}: RootCredenzaProps) => {
   const isMobile = useIsMobile()
   const Credenza = isMobile ? Drawer : Dialog
 
   return (
     <CredenzaContext.Provider value={{ isMobile }}>
-      <Credenza {...props} {...(isMobile && { autoFocus: true })}>
+      <Credenza
+        {...props}
+        {...(isMobile && { autoFocus: true, repositionInputs })}
+      >
         {children}
       </Credenza>
     </CredenzaContext.Provider>

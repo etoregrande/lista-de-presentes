@@ -268,7 +268,7 @@ export const WishlistNewItemSheet = ({
           </CredenzaBody>
         </CredenzaContent>
       </Credenza>
-      <Credenza open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+      <Credenza repositionInputs={false} open={isSheetOpen} onOpenChange={setIsSheetOpen}>
         <ProductDialogSurface>
           <WishlistNewItemSheetForm importMessage={importMessage} />
           <DialogFooter className="border-border flex-none !flex-row gap-3 border-t p-5 md:px-8">

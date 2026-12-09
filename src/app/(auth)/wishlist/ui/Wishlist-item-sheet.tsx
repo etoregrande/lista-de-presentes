@@ -64,7 +64,7 @@ export const WishlistItemSheet = ({
   }
 
   return (
-    <Credenza open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+    <Credenza repositionInputs={false} open={isSheetOpen} onOpenChange={setIsSheetOpen}>
       <CredenzaTrigger asChild>{children}</CredenzaTrigger>
       <ProductDialogSurface>
         <WishlistItemSheetForm
